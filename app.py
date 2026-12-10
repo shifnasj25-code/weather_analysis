@@ -23,7 +23,7 @@ def signup():
         cur.execute("""
         INSERT INTO users (username, password)
         VALUES (%s, %s)
-        """, ("student1", "password123"))
+        """, (username, password))
 
         conn.commit()
 
