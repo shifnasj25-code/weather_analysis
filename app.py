@@ -10,6 +10,24 @@ def home():
 
 @app.route("/login",methods=["POST","GET"])
 def login():
+    if request.method=="POST":
+        a=request.form["username"]
+        b=request.form["password"]
+        conn = psycopg.connect("postgresql://db1_dgee_user:aat4I2dukEMfk05dJPvRfTreBirXaaNX@dpg-dcd4v7m8bjmc73bb1d2g-a.oregon-postgres.render.com/db1_dgee",sslmode="require")
+
+        cur = conn.cursor()
+
+        cur.execute("SELECT * FROM users where username=%s and password=%s",(a,b))
+
+        rows = cur.fetchone()
+
+        if rows:
+            return render_template("dashboard.html")
+        else:
+            return redirect(url_for('home'))
+
+        cur.close()
+        conn.close()
     return render_template("index.html")
 
 
