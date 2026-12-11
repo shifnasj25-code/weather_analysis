@@ -13,8 +13,7 @@ def login():
     if request.method=="POST":
         a=request.form["username"]
         b=request.form["password"]
-        conn = psycopg.connect("postgresql://db1_dgee_user:aat4I2dukEMfk05dJPvRfTreBirXaaNX@dpg-dcd4v7m8bjmc73bb1d2g-a.oregon-postgres.render.com/db1_dgee",sslmode="require")
-
+        conn = psycopg.connect("postgresql://db1_dgee_user:aat4I2dukEMfk05dJPvRfTreBirXaaNX@dpg-dcd4v7m8bjmc73bb1d2g-a/db1_dgee")
         cur = conn.cursor()
 
         cur.execute("SELECT * FROM users where username=%s and password=%s",(a,b))
